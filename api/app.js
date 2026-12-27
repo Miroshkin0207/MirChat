@@ -24,7 +24,7 @@ process.on("unhandledRejection", reason =>
     }
 });
 
-app.post("/createUser", async (req, res) => {   
+app.post("/api/createUser", async (req, res) => {   
     try
     {
         const data = req.body;
@@ -42,7 +42,7 @@ app.post("/createUser", async (req, res) => {
     }   
 });
 
-app.post("/getUser", async (req, res) => 
+app.post("/api/getUser", async (req, res) => 
 {   
     try
     {
@@ -61,7 +61,7 @@ app.post("/getUser", async (req, res) =>
     }   
 });
 
-app.patch("/updateName", async (req, res) =>
+app.patch("/api/updateName", async (req, res) =>
 {
     const name = req.body.name;
     const newName = req.body.newName;
@@ -86,7 +86,7 @@ app.patch("/updateName", async (req, res) =>
     }
 });
 
-app.post("/getPassword", async (req, res) =>
+app.post("/api/getPassword", async (req, res) =>
 {
     const password = (await db.execute({sql: `SELECT password FROM users 
         WHERE nameLower = ?;`,
@@ -94,7 +94,7 @@ app.post("/getPassword", async (req, res) =>
     res.status(200).send(password.password);
 });
 
-app.patch("/updatePassword", async (req, res) =>
+app.patch("/api/updatePassword", async (req, res) =>
 {
     const name = req.body.name;
     const password = req.body.password;
@@ -110,7 +110,7 @@ app.patch("/updatePassword", async (req, res) =>
     }
 });
 
-app.post("/findUser", async (req, res) =>
+app.post("/api/findUser", async (req, res) =>
 {
     try
     {
@@ -154,7 +154,7 @@ async function checkPassword(data)
     return isRightPassword == undefined;
 }
 
-app.post("/getToken", async (req, res) =>
+app.post("/api/getToken", async (req, res) =>
 {
     const token = getToken();
     await db.execute({sql: `UPDATE users SET token = '${token}'
@@ -164,7 +164,7 @@ app.post("/getToken", async (req, res) =>
     res.status(200).send(token);   
 });
 
-app.post("/checkToken", async (req, res) =>
+app.post("/api/checkToken", async (req, res) =>
 {
     const tokenIsRight = (await db.execute({sql: `SELECT * FROM users
         WHERE nameLower = ? AND token = ?;`,
@@ -176,7 +176,7 @@ app.post("/checkToken", async (req, res) =>
         res.status(401).send(false);
 });
 
-app.post("/getChats", async (req, res) =>
+app.post("/api/getChats", async (req, res) =>
 {
     const data = req.body;
     if (!checkPassword(data))
@@ -192,7 +192,7 @@ app.post("/getChats", async (req, res) =>
     res.status(200).json(chats);
 });
 
-app.post("/createChat", async (req, res) =>
+app.post("/api/createChat", async (req, res) =>
 {
     const data = req.body;   
     if (!checkPassword(data))
@@ -214,7 +214,7 @@ app.post("/createChat", async (req, res) =>
     res.status(201).send();
 });
 
-app.post("/send", async (req, res) =>
+app.post("/api/send", async (req, res) =>
 {
     const data = req.body;   
     if (!checkPassword(data))
@@ -240,7 +240,7 @@ app.post("/send", async (req, res) =>
     args: [data.text]});
 });
 
-app.post("/getAllMessages", async (req, res) =>
+app.post("/api/getAllMessages", async (req, res) =>
 {
     const data = req.body;   
     if (!checkPassword(data))
@@ -263,7 +263,7 @@ app.post("/getAllMessages", async (req, res) =>
     res.status(200).json(messages);
 });
 
-app.post("/getHerMessages/:count", async (req, res) =>
+app.post("/api/getHerMessages/:count", async (req, res) =>
 {
     const data = req.body;
     if (!checkPassword(data))
@@ -279,3 +279,5 @@ app.post("/getHerMessages/:count", async (req, res) =>
     args: [data.yourName, req.params.count]})).rows;
     res.status(200).json(messages);
 });
+
+module.exports = app;
