@@ -2,15 +2,14 @@
   "redirects": [
     {
       "source": "/",
-      "destination": "static/"
+      "destination": "/main/",
+      "permanent": true
     }
   ],
-   "builds": [
-    { "src": "api/app.js", "use": "@vercel/node" },
-    { "src": "static/**", "use": "@vercel/static" }
-  ],
-  "routes": [
-    { "src": "/api/(.*)", "dest": "api/app.js" },
-    { "src": "/(.*)", "dest": "static/$1" }
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "/api/app.js"
+    }
   ]
 }
