@@ -1,9 +1,13 @@
-const express = require("express");
+const express = require("express"); const path = require("path");
 const cors = require("cors");
 const db = require("./dbScript.js");
 
 const app = express();
 app.use(express.json());
+
+const root = path.join(__dirname, "..");
+app.get("/", (req, res) => res.redirect("/main/"));
+app.use(express.static(root));
 
 const corsOptions = {
     origin: "*",
