@@ -1,0 +1,154 @@
+.chatMenu {
+    background-color: rgb(29, 29, 29);
+    width: 70%;
+    height: calc(85% - 28px);
+    padding-top: 0px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    left: 25%;
+    bottom: calc(10% + 18px);
+    overflow-y: auto;
+}
+
+#chatTitle {
+    background-color: rgb(25, 25, 25);
+    display: none;
+    width: 70%;
+    height: 5%;
+    padding: 5px 0 5px 0;
+    border-radius: 15px 15px 0 0;
+    margin: 0;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    left: 25%;
+    top: 0;
+    z-index: 5;
+}
+
+#chatTitle button {
+    background-color: transparent;
+    width: 10%;
+    box-shadow: none;
+    position: absolute;
+    left: 0;
+    padding: 0;
+    margin: 0;
+}
+
+#chatTitle button:hover {
+    background-color: rgb(20, 20, 20);
+}
+
+#newMessage {
+    background-color: rgb(20, 20, 20);
+    width: 70%;
+    height: 10%;
+    border-radius: 0 0 15px 15px;
+    padding: 9px 0 9px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    position: fixed;
+    left: 25%;
+    bottom: 0;
+}
+
+#newMessage textarea {
+    background-color: White;
+    font-size: 25px;
+    field-sizing: content;
+    width: 75%;
+    max-height: 175px;
+    resize: none;
+    margin-left: 5px;
+}
+
+#newMessage button {
+    width: 75px;
+    height: 75px;
+    border-radius: 50px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+}
+
+#newMessage button:hover {
+    background-color: rgb(27, 27, 27, 0.95);
+    box-shadow: 0 3px 15px rgb(25, 43, 109);
+    opacity: 0.5;
+}
+
+#newMessage button:active {
+    opacity: 0.35;
+}
+
+#newMessage img {
+    width: 50px;
+    height: 50px;
+    position: relative;
+    left: 5px;
+}
+
+.myMessageContainer, .yourMessageContainer {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+}
+
+.yourMessageContainer {
+    justify-content: flex-start;
+}
+
+.myMessage, .yourMessage {  
+    border-radius: 15px;
+    min-width: 35%;
+    margin: 9px;
+    max-width: 70%;
+}
+
+.myMessage p, .yourMessage p {
+    font-size: 20px;
+    margin: 10px;
+}
+
+.myMessage {
+    background-color: rgb(25, 43, 109);
+}
+
+.yourMessage {
+    background-color: rgb(43, 42, 42);
+}
+
+@media (max-width: 999px) {
+    .chatMenu {
+        width: 100%;
+        height: 90%;
+        left: 0;
+        top: 10%;
+    }
+
+    #chatTitle {
+        width: 100%;
+        left: 0;
+        height: 9%;
+    }
+
+    #chatTitle button {
+        left: 5%;
+    }
+
+    #newMessage {
+        width: 100%;
+        height: 15%;
+        left: 0;
+        border-radius: 0;
+    }
+}

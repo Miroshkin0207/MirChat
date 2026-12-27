@@ -1,0 +1,89 @@
+.authorization, .forms {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;   
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.authorization {  
+    width: 35%;
+    gap: 15px;
+}
+
+.forms {
+    display: none;
+    background-color: rgb(41, 40, 40);
+    width: 35%;
+    border-radius: 25px;
+    padding: 15px;
+    gap: 10px;
+}
+
+.formButtons {
+    font-size: 25px;
+    width: 100%;
+    display: flex;
+    gap: 15px;
+}
+
+.formButtons button {
+    font-size: 25px;
+    width: 65%;
+}
+
+.inputPassword {
+    position: relative;
+    width: 100%;
+}
+
+.inputPassword img {
+    position: absolute;
+    right: 0;
+    top: calc(50% - 10px);
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.exit {
+    width: 12.5% !important;
+    padding: 15px 0 15px 0;
+}
+
+.startChatting {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+@media (max-width: 999px)
+{
+    .authorization {
+        width: 75%;
+    }
+
+    .forms {
+        width: 75%;
+        top: 55%;
+    }
+
+    .eyes {
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    .exit {
+        width: 22.5% !important;
+    }
+
+    #signUpButton {
+        font-size: 25px;
+    }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <title>MirChat</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="/common/commonStyle.css">
+        <link rel="stylesheet" href="menus.css">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="chat.css">
+    </head>
+    <body>
+        <div id="title">
+            <h1>MirChat</h1>
+        </div>
+
+        <ul class="mainPanel">
+            <li>Чаты</li>
+            <li>Найти новый</li>
+            <li>Настройки</li>
+        </ul>
+
+        <div class="mainBg"></div>
+
+        <div class="chatsContainer">
+            <p>Загружаем...</p>
+        </div>
+
+        <div class="menus" id="searchChatMenu">
+            <h4>Найти новый чат</h4>
+            <label for="searchNameInput">Введите имя человека, с которым хотите начать чат:</label>
+            <input id="searchNameInput" placeholder="Имя">
+            <button id="find">Искать</button>  
+            <div class="foundUsersContainer"></div>       
+        </div>       
+
+        <div class="menus" id="settings">
+            <h4>Настройки</h4>    
+            <div class="setting">
+                <p>Имя:</p>
+                <div class="settingText">       
+                    <p id="settingName"></p>
+                    <img src="/images/edit.png" class="edit">
+                </div>
+            </div>
+
+            <div class="setting">
+                <p>Пароль:</p>
+                <div class="settingText">               
+                    <p id="settingPassword"></p>
+                    <img src="/images/eye.png" id="eye">
+                    <img src="/images/edit.png" class="edit">
+                </div>
+            </div>
+            <div id="exitAccountContainer">
+                <button id="exitAccount" class="redButtons">Выйти из аккаунта</button>
+            </div>
+        </div>
+
+        <div id="chatTitle">
+            <button>
+                <img src="/images/exit.png">
+            </button>
+            <h2></h2>
+        </div>
+        <div class="chatMenu">
+            <div id="newMessage">
+                <textarea id="inputMessage" placeholder="Сообщение"></textarea>
+                <button id="sendButton">
+                    <img src="/images/send.png">
+                </button>
+            </div>
+        </div>
+
+        <p id="points"></p>
+
+        <div class="caution">
+            <p id="cautionText"></p>
+        </div>
+
+        <div class="cautionMenus">
+            <h2>Выйти из аккаунта</h2>
+            <p>Вы уверены, что хотите выйти из аккаунта?</p>
+            <div class="cautionMenusButtons">
+                <button>Нет</button>
+                <button>Да</button>
+            </div>
+        </div>
+
+        <div class="bg"></div>
+        <script type="module" src="script.js"></script>
+        <script type="module" src="talking.js"></script>
+    </body>
+</html>

@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <title>MirChat</title>
+        <meta name="viewport" content="initial-scale=1, width=device-width">
+        <link rel="stylesheet" href="/common/commonStyle.css">
+        <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="/common/forms.css">
+    </head>
+    <body>
+        <div id="title">
+            <h1>MirChat</h1>
+        </div>
+
+        <h2>Добро пожаловать в MirChat!</h2>
+
+        <div class="authorization">
+            <button>Войти</button>
+            <button>Зарегистрироваться</button>
+        </div>
+
+        <div id="formLogIn" class="forms">
+            <label for="usernameLogIn">Имя пользователя:</label>
+            <input id="usernameLogIn" placeholder="Имя пользователя">
+            <label for="passwordLogIn">Пароль:</label>
+            <div class="inputPassword">
+                <input id="passwordLogIn" type="password" placeholder="Пароль">
+                <img class="eyes" src="/images/eye.png" alt="Показать/скрыть">
+            </div>            
+            <div class="formButtons">
+                <button class="exit">
+                    <img src="/images/exit.png" alt="Назад">
+                </button>
+                <button id="logInButton">Войти</button>                
+            </div>
+        </div>
+
+        <div id="formSignUp" class="forms">
+            <label for="usernameSignUp">Имя пользователя:</label>
+            <input id="usernameSignUp" placeholder="Имя пользователя">
+            <label for="passwordSignUp">Придумайте пароль:</label>
+            <div class="inputPassword">
+                <input id="passwordSignUp" type="password" placeholder="Пароль">
+                <img class="eyes" src="/images/eye.png" alt="Показать/скрыть">
+            </div>
+            <label for="passwordRepare">Повторите пароль:</label>
+            <div class="inputPassword">
+                <input id="passwordRepare" type="password" placeholder="Повтор пароля">
+                <img class="eyes" src="/images/eye.png" alt="Показать/скрыть">
+            </div>
+            <div class="formButtons">
+                <button class="exit">
+                    <img src="/images/exit.png" alt="Назад">
+                </button>
+                <button id="signUpButton">Регистрация</button>                
+            </div>
+        </div>
+
+        <p id="points"></p>
+
+        <div class="startChatting">
+            <p></p>
+            <button>Начать общаться</button>
+        </div>
+
+        <div class="caution">
+            <p id="cautionText"></p>
+        </div>
+
+        <div class="bg">
+            <p>Загрузка...</p>
+        </div>        
+
+        <script type="module" src="/common/commonScript.js"></script>
+        <script type="module" src="script.js"></script>
+    </body>
+</html>

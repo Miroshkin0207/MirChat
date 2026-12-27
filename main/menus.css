@@ -1,0 +1,136 @@
+.menus {
+    background-color: rgb(34, 34, 34);
+    width: 65%;
+    min-height: 30%;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-radius: 25px;
+    position: absolute;
+    left: 25%;
+    top: 5%;
+}
+
+.menus button {
+    width: 45%;
+}
+
+.menus h4 {
+    font-size: 30px;
+    margin: 5px;
+    width: 100%;
+    text-align: center;
+}
+
+#searchChatMenu {
+    justify-content: center;
+}
+
+#searchChatMenu h4 {
+    margin-bottom: 40px;
+}
+
+#settings {
+    align-items: flex-start;
+    gap: 0;
+}
+
+#settings p {
+    margin: 10px;
+}
+
+.setting {
+    background-color: rgb(31, 31, 31);
+    width: 100%;
+    margin: 15px 0 15px 0;
+    border-radius: 15px;
+}
+
+.settingText {
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    margin-bottom: 20px;
+}
+
+.settingText p {
+    margin: 5px;
+}
+
+.edit {
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+#eye {
+    scale: 1.5;
+    cursor: pointer;
+}
+
+.setting input {
+    width: 70%;
+    margin-left: 1%;
+}
+
+#exitAccountContainer {
+    text-align: center;
+    width: 100%;
+}
+
+.cautionMenus {
+    background-color: rgb(31, 31, 31);
+    width: 50%;
+    z-index: 5;
+    border-radius: 15px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.cautionMenusButtons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+@media (max-width: 999px) {
+    .menus {
+        left: 0;
+        top: calc(10% + 70px);
+        width: 87.5%;
+    }
+
+    .menus h4 {
+        font-size: 20px;
+        margin: 0;
+    }
+
+    .menus label {
+        font-size: 19px;
+    }
+
+    .menus button {
+        font-size: 25px;
+    }
+
+    #searchChatMenu h4 {
+        margin-bottom: 15px;
+    }
+
+    #exitAccountContainer button {
+        width: 85%;
+    }
+
+    .cautionMenus {
+        width: 85%;
+        padding: 15px;
+    }
+}
