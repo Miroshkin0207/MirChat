@@ -151,7 +151,11 @@ async function getHerMessages()
             {
                 let chat = document.querySelector(".chatsContainer").children[i];
                 if (chat.children[0].innerText == document.querySelector("#chatTitle h2").innerHTML)
+                {
+                    if (!chat.children[1])
+                        chat.appendChild(document.createElement("p"));
                     chat.children[1].innerText = text;
+                }
             }
         }
         // Добавляем найденные сообщения в чат
