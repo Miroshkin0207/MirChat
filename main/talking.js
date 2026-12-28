@@ -179,8 +179,8 @@ export async function exitChat()
     points(sendButton, true);
     turnOff(".chatMenu");
     turnOff("#chatTitle");
-    while (document.querySelector(".chatMenu").children.length > 1)
-        document.querySelector(".chatMenu").children[1].remove();
+    while (document.querySelector(".chatMenu").children.length > 0)
+        document.querySelector(".chatMenu").children[0].remove();
     numberMessage = 1;
     document.querySelector(".mainPanel").children[0].click();
 }
