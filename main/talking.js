@@ -144,22 +144,24 @@ async function getHerMessages()
     let messages = await messagesReq.json();
     for (let i = 0; i < messages.length; i++)
     {
+        // Добавляем найденные сообщения в чат
+        createMessage(messages[i].text, "your");
+        
         // Меняем последнее сообщение в главном меню
         if (i == messages.length - 1)
         {
-            for (let i = 0; i < document.querySelector(".chatsContainer").children.length; i++)
+            for (let j = 0; j < document.querySelector(".chatsContainer").children.length; j++)
             {
-                let chat = document.querySelector(".chatsContainer").children[i];
+                let chat = document.querySelector(".chatsContainer").children[j];
                 if (chat.children[0].innerText == document.querySelector("#chatTitle h2").innerHTML)
                 {
                     if (!chat.children[1])
                         chat.appendChild(document.createElement("p"));
-                    chat.children[1].innerText = text;
+                    chat.children[1].innerText = messages[i].text;
+                    break;
                 }
             }
-        }
-        // Добавляем найденные сообщения в чат
-        createMessage(messages[i].text, "your");
+        }        
     }
 }
 
