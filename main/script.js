@@ -113,6 +113,7 @@ document.querySelectorAll(".chat").forEach(chat =>
         turnOff(".chatsContainer");
         turnOn(".chatMenu");
         turnOn("#chatTitle", false);
+        turnOn("#newMessage", false);
         startTalking();
     }
 });
@@ -299,6 +300,7 @@ findButton.onclick = async () =>
             turnOff("#searchChatMenu");
             turnOn(".chatMenu");
             turnOn("#chatTitle", false);
+            turnOn(".newMessage", false);
             startTalking();
         };
         document.querySelector(".foundUsersContainer").appendChild(foundUserElement);
