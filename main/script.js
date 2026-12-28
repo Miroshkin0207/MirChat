@@ -31,6 +31,7 @@ document.querySelectorAll("li").forEach(element =>
         {
             turnOff(".chatMenu");
             turnOff("#chatTitle");
+            turnOff("#newMessage");
             isChat = false;
         }
         else
